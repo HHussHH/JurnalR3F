@@ -1,4 +1,5 @@
 import { atom, useAtom } from "jotai";
+import { useEffect } from "react";
 
 const pictures = [
   "DSC00680",
@@ -22,7 +23,7 @@ const pictures = [
 export const pageAtom = atom(0);
 export const pages = [
   {
-    front: "book-cover",
+    front: "book-back",
     back: pictures[0],
   },
 ];
@@ -40,16 +41,17 @@ pages.push({
 
 export const UI = () => {
   const [page, setPage] = useAtom(pageAtom);
-
+  useEffect(() => {
+    const audio = new Audio("/audios/page-flip-01a.mp3");
+    audio.play();
+  },[page])
   return (
     <>
       <main className=" pointer-events-none select-none z-10 fixed  inset-0  flex justify-between flex-col">
         <a
           className="pointer-events-auto mt-10 ml-10"
           href="https://lessons.wawasensei.dev/courses/react-three-fiber"
-        >
-          <img className="w-20" src="/images/wawasensei-white.png" />
-        </a>
+        >        </a>
         <div className="w-full overflow-auto pointer-events-auto flex justify-center">
           <div className="overflow-auto flex items-center gap-4 max-w-full p-10">
             {[...pages].map((_, index) => (
@@ -62,7 +64,7 @@ export const UI = () => {
                 }`}
                 onClick={() => setPage(index)}
               >
-                {index === 0 ? "Cover" : `Page ${index}`}
+                {index === 0 ? "Открыть" : `Стр ${index}`}
               </button>
             ))}
             <button
@@ -73,7 +75,7 @@ export const UI = () => {
               }`}
               onClick={() => setPage(pages.length)}
             >
-              Back Cover
+              Закрыть
             </button>
           </div>
         </div>
@@ -83,7 +85,7 @@ export const UI = () => {
         <div className="relative">
           <div className="bg-white/0  animate-horizontal-scroll flex items-center gap-8 w-max px-8">
             <h1 className="shrink-0 text-white text-10xl font-black ">
-              Wawa Sensei
+              Оно работает
             </h1>
             <h2 className="shrink-0 text-white text-8xl italic font-light">
               React Three Fiber
@@ -91,25 +93,20 @@ export const UI = () => {
             <h2 className="shrink-0 text-white text-12xl font-bold">
               Three.js
             </h2>
-            <h2 className="shrink-0 text-transparent text-12xl font-bold italic outline-text">
-              Ultimate Guide
-            </h2>
-            <h2 className="shrink-0 text-white text-9xl font-medium">
-              Tutorials
-            </h2>
+
             <h2 className="shrink-0 text-white text-9xl font-extralight italic">
-              Learn
+              Изучил
             </h2>
             <h2 className="shrink-0 text-white text-13xl font-bold">
-              Practice
+              Научился
             </h2>
             <h2 className="shrink-0 text-transparent text-13xl font-bold outline-text italic">
-              Creative
+              Создал
             </h2>
           </div>
           <div className="absolute top-0 left-0 bg-white/0 animate-horizontal-scroll-2 flex items-center gap-8 px-8 w-max">
-            <h1 className="shrink-0 text-white text-10xl font-black ">
-              Wawa Sensei
+          <h1 className="shrink-0 text-white text-10xl font-black ">
+              Оно работает
             </h1>
             <h2 className="shrink-0 text-white text-8xl italic font-light">
               React Three Fiber
@@ -117,20 +114,14 @@ export const UI = () => {
             <h2 className="shrink-0 text-white text-12xl font-bold">
               Three.js
             </h2>
-            <h2 className="shrink-0 text-transparent text-12xl font-bold italic outline-text">
-              Ultimate Guide
-            </h2>
-            <h2 className="shrink-0 text-white text-9xl font-medium">
-              Tutorials
-            </h2>
             <h2 className="shrink-0 text-white text-9xl font-extralight italic">
-              Learn
+              Изучил
             </h2>
             <h2 className="shrink-0 text-white text-13xl font-bold">
-              Practice
+              Научился
             </h2>
             <h2 className="shrink-0 text-transparent text-13xl font-bold outline-text italic">
-              Creative
+              Создал
             </h2>
           </div>
         </div>

@@ -1,7 +1,17 @@
-import { Environment, OrbitControls } from "@react-three/drei";
+import { Environment, Float, OrbitControls } from "@react-three/drei";
+import { Book } from "./Book";
 export const Experience = () => {
   return (
     <>
+      <Float
+      floatIntensity={1}
+      speed={2}
+      rotationIntensity={2}
+      rotation-x={-Math.PI / 4}
+    
+      >
+      <Book/>
+      </Float>
       <OrbitControls />
       <Environment preset="studio"></Environment>
       <directionalLight
